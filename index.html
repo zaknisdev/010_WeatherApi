@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geolocation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #2d3436;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+ 
+        h3 {
+            margin: 4px 0;
+        }
+ 
+        hr {
+            border: none;
+            border-top: 1px solid #dcdde1;
+            margin: 16px 0;
+        }
+ 
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+ 
+        form#formsearch {
+            display: flex;
+            gap: 8px;
+            margin: 16px 0;
+        }
+ 
+        input[type="search"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+ 
+        input[type="search"]:focus {
+            outline: none;
+            border-color: #0984e3;
+        }
+ 
+        button {
+            padding: 10px 18px;
+            background-color: #0984e3;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+ 
+        button:hover {
+            background-color: #066bb8;
+        }
+ 
+        p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+ 
+        p[id] {
+            font-weight: 600;
+            color: #2f3640;
+            min-height: 20px;
+        }
+ 
+        .label {
+            font-weight: normal;
+            color: #636e72;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <h3>Nama : Zaki Anis Fauzan </h3>
+    <h3>NIM : 20240140010 </h3>
+    <form id="formsearch">
+  <input type="search" name="q" placeholder="Cari...">
+  <button type="submit">Cari</button>
+</form>
+    <h3>HASIL PENCARIAN</h3>
+    <p id="hasil"></p>
+    kota : <p id="kota"></p>
+    tipe : <p id="type"></p>
+    koordinat : <p id="koordinat"></p>
+    
+    <script>
+        function carilokasi(kota){
+        const urlapi = "https://api.maptiler.com/geocoding/"+kota+".json?key=Hlv8svaDoG0lxhjykuBM"
+
+        $.ajax({
+            url: urlapi,
+            type: "GET",
+            success: function(data) {
+                console.log(data);
+                const k = document.getElementById("kota");
+                const t = document.getElementById("type");
+                const c = document.getElementById("koordinat");
+                const h = document.getElementById("hasil");
+
+                let kota = data.features[0].matching_text;
+                let type = data.features[0].place_type_name;
+                let koordinat = data.features[0].geometry.coordinates;
+                let hasil = data.features[0].place_name_id;
+                
+                k.innerHTML = kota;
+                t.innerHTML = type;
+                c.innerHTML = koordinat;
+                h.innerHTML = hasil;
+            },
+            error: function(error) {
+                console.error(error);
+            }
+        });
+    }
+
+    $("#formsearch").on("submit", function(e){
+        e.preventDefault();
+        const keyword = $("input[name='q']").val();
+        carilokasi(keyword);
+    });
+    </script>
+</body>
+</html>
